@@ -1,7 +1,7 @@
 // Offline support: serve from cache first, refresh in the background.
-var CACHE = 'swiss-paris-trip-v1';
+var CACHE = 'europe-trip-v2';
 self.addEventListener('install', function (e) {
-  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(['./', 'index.html', 'manifest.webmanifest', 'icon-192.png']); }).then(function () { return self.skipWaiting(); }));
+  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-180.png']); }).then(function () { return self.skipWaiting(); }));
 });
 self.addEventListener('activate', function (e) { e.waitUntil(self.clients.claim()); });
 self.addEventListener('fetch', function (e) {

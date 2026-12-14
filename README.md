@@ -1,4 +1,4 @@
-# Switzerland and Paris trip
+# Europe trip
 
 A phone-friendly trip companion: day-by-day plan, bookings, maps and meal pickers.
 
