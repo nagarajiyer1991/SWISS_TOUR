@@ -76,6 +76,7 @@ body{padding-bottom:72px}
 <a href="#days" data-v="days" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Days</a>
 <a href="#bookings" data-v="bookings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"/><path d="M14 8v9" stroke-dasharray="2 2.5"/></svg>Bookings</a>
 <a href="#to-book" data-v="to-book"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12.5l3 3 5-6"/></svg><span>To book <small id="todoCount"></small></span></a>
+<a href="#help" data-v="help"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/></svg>Help</a>
 </div></nav>
 <main class="wrap">
 <section class="view on" id="days">
@@ -677,6 +678,48 @@ body{padding-bottom:72px}
 </ul>
 <p class="foot">Built 13 Dec 2026 from your itinerary workbook, expenses sheet, booking PDFs and confirmation emails. Unbooked times are suggestions: check departures in the SBB app the night before.</p>
 </section>
+<section class="view" id="help">
+<style>
+.sos{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;background:var(--accent);color:#fff;border-radius:10px;padding:14px 16px;text-decoration:none;margin-bottom:6px}
+.sos strong{font:700 54px/1 var(--display);font-variant-numeric:tabular-nums}
+.sos span{font-size:15px;line-height:1.35}
+.cl{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cl a{display:block;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--c,var(--accent));border-radius:8px;padding:10px 12px;text-decoration:none;color:var(--ink);min-width:0}
+.cl a strong{display:block;font:700 26px/1.05 var(--display);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.cl a span{display:block;font-size:13.5px;color:var(--muted);margin-top:3px}
+.cl.w{grid-template-columns:1fr}
+.cl.w a strong{font-size:22px}
+.hn{font-size:14px;color:var(--muted);margin:8px 0 0}
+.adr{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:8px;padding:10px 12px;margin-bottom:8px}
+.adr small{display:block;font:600 12px/1.4 var(--display);text-transform:uppercase;letter-spacing:.08em;color:var(--c)}
+.adr strong{display:block;font-size:19px;line-height:1.3;margin:2px 0}
+.adr span{display:block;font-size:14px;color:var(--muted)}
+.adr a{display:inline-block;margin-top:6px;font-size:13px;font-weight:600;color:var(--c);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+</style>
+<h2>Emergency and help</h2>
+<a class="sos" href="tel:112"><strong>112</strong><span>Any emergency, in Switzerland and in France. Free, works from any phone, and operators usually speak English. Tap to call.</span></a>
+<p class="hn">Say where you are first, then what happened and how many people are hurt. Your stay addresses are further down this page.</p>
+<div class="grp b-int">Switzerland<small>19 to 30 Dec</small></div>
+<div class="b-int"><div class="cl"><a href="tel:144"><strong>144</strong><span>Ambulance</span></a><a href="tel:117"><strong>117</strong><span>Police</span></a><a href="tel:118"><strong>118</strong><span>Fire</span></a><a href="tel:1414"><strong>1414</strong><span>Rega air rescue, for the mountains</span></a><a href="tel:145"><strong>145</strong><span>Poison advice</span></a><a href="tel:0800117117"><strong>0800 117 117</strong><span>SBB transport police, on trains and at stations</span></a></div>
+</div><p class="hn">From a foreign SIM, Rega is also reachable on +41 333 333 333.</p>
+<div class="grp b-par">France<small>30 Dec to 4 Jan</small></div>
+<div class="b-par"><div class="cl"><a href="tel:15"><strong>15</strong><span>SAMU, medical emergency and ambulance</span></a><a href="tel:17"><strong>17</strong><span>Police</span></a><a href="tel:18"><strong>18</strong><span>Fire brigade, also accidents</span></a><a href="tel:114"><strong>114</strong><span>Emergency by text message, for deaf or hard of hearing</span></a><a href="tel:116117"><strong>116 117</strong><span>Doctor on call, nights and weekends, not life-threatening</span></a></div>
+</div>
+<div class="grp">Embassy of India<small>lost passport or distress</small></div>
+<div class="b-int"><div class="cl w"><a href="tel:+41766996224"><strong>+41 76 699 62 24</strong><span>Bern, emergency line, any hour</span></a><a href="tel:+41313501130"><strong>+41 31 350 11 30</strong><span>Bern, office hours. Kirchenfeldstrasse 28, 3005 Bern</span></a></div>
+</div><div class="b-par" style="margin-top:8px"><div class="cl w"><a href="tel:+33648340063"><strong>+33 6 48 34 00 63</strong><span>Paris, emergency line outside office hours</span></a><a href="tel:+33140507171"><strong>+33 1 40 50 71 71</strong><span>Paris, consular desk, weekdays. 20-22 Rue Alberic Magnard, 75016 Paris</span></a></div>
+</div><p class="hn">Lost or stolen passport: report it at the nearest police station first and keep the report, then call the embassy.</p>
+<div class="grp">Where you are staying<small>show this to a taxi driver</small></div>
+<div class="adr b-zrh"><small>19 to 20 Dec</small><strong>Pfingstweidstrasse 100, 8005 Zurich</strong><span>Sheraton Zurich Hotel</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Sheraton+Zurich+Hotel%2C+Pfingstweidstrasse+100%2C+8005+Zurich" target="_blank" rel="noopener">Open in Maps</a></div>
+<div class="adr b-luz"><small>20 to 23 Dec</small><strong>Pilatusstrasse 15, 6003 Lucerne</strong><span>Renaissance Lucerne Hotel</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Renaissance+Lucerne+Hotel%2C+Pilatusstrasse+15%2C+6003+Lucerne" target="_blank" rel="noopener">Open in Maps</a></div>
+<div class="adr b-int"><small>23 to 30 Dec</small><strong>Postgasse 16, 3800 Interlaken</strong><span>Airbnb, My Central Apartment Interlaken No 2</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Airbnb%2C+Postgasse+16%2C+3800+Interlaken" target="_blank" rel="noopener">Open in Maps</a></div>
+<div class="adr b-par"><small>30 Dec to 4 Jan</small><strong>8 Rue Maitre Albert, 75005 Paris</strong><span>Airbnb, Paris 5th</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Airbnb%2C+8+Rue+Maitre+Albert%2C+75005+Paris" target="_blank" rel="noopener">Open in Maps</a></div>
+<div class="grp">Trip contacts</div>
+<div class="cl w"><a href="tel:+41338530040"><strong>+41 33 853 00 40</strong><span>Altitude Ski School, lesson on 25 Dec</span></a><a href="tel:+41338551545"><strong>+41 33 855 15 45</strong><span>Wyss Sport, ski rental at Kleine Scheidegg</span></a><a href="tel:+41413970400"><strong>+41 41 397 04 00</strong><span>Rigi Kaltbad mineral baths</span></a><a href="tel:+41442277000"><strong>+41 44 227 70 00</strong><span>Haus Hiltl, Zurich, dinner 19 Dec</span></a><a href="tel:+33983992849"><strong>+33 9 83 99 28 49</strong><span>Patang, Paris, dinner 31 Dec</span></a><a href="tel:+33146339838"><strong>+33 1 46 33 98 38</strong><span>Vedettes du Pont Neuf, cruise 1 Jan</span></a></div>
+<div class="grp">Travel insurance</div>
+<p class="lede">Toronto two: AXA Schengen. Hyderabad four: TATA AIG. The 24-hour assistance number is printed on each policy certificate. Call it as early as you can if anyone needs a hospital, and keep every bill and report.</p>
+<p class="foot">Emergency and embassy numbers checked on 16 Dec 2026 against Swiss and French government pages and the two embassy websites.</p>
+</section>
 </main>
 <script>
 (function(){
@@ -728,7 +771,7 @@ setTimeout(function(){if(idx>2&&rail[idx].scrollIntoView)rail[idx].scrollIntoVie
 // tabs
 var views=[].slice.call(document.querySelectorAll('.view')),tabs=[].slice.call(document.querySelectorAll('.tabs a'));
 function showView(){
-  var h=(location.hash||'#days').slice(1);if(!document.getElementById(h)||!/^(days|bookings|to-book)$/.test(h))h='days';
+  var h=(location.hash||'#days').slice(1);if(!document.getElementById(h)||!/^(days|bookings|to-book|help)$/.test(h))h='days';
   views.forEach(function(v){v.classList.toggle('on',v.id===h)});
   tabs.forEach(function(a){if(a.getAttribute('data-v')===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
 }
