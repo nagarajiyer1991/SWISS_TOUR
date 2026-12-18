@@ -1,5 +1,5 @@
 // Offline support: serve from cache first, refresh in the background.
-var CACHE = 'europe-trip-v9';
+var CACHE = 'europe-trip-v10';
 var TICKETS = ["tk/manifest.json", "tk/hf-nagarajan.bin", "tk/hf-nirupama.bin", "tk/hf-kannan.bin", "tk/hf-subha.bin", "tk/hf-deekshita.bin", "tk/hf-kavya.bin", "tk/t1-1.bin", "tk/t1-2.bin", "tk/t1-3.bin", "tk/t1-4.bin", "tk/t1-5.bin", "tk/t1-6.bin", "tk/t2-1.bin", "tk/t2-2.bin", "tk/t2-3.bin", "tk/t2-4.bin", "tk/t2-5.bin", "tk/t2-6.bin", "tk/t3-1.bin", "tk/t3-2.bin", "tk/t3-3.bin", "tk/t3-4.bin", "tk/t3-5.bin", "tk/t3-6.bin", "tk/t4-1.bin", "tk/t4-2.bin", "tk/t4-3.bin", "tk/t4-4.bin", "tk/t4-5.bin", "tk/t4-6.bin", "tk/t4-7.bin"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
