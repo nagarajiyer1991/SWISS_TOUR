@@ -63,7 +63,8 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 <style>
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--surface);border-top:1px solid var(--line)}
 .tabs .wrap{display:flex;gap:4px}
-.tabs a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px 9px;font:600 13px/1 var(--display);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-decoration:none;border-top:3px solid transparent;margin-top:-1px}
+.tabs .wrap{padding:0 6px}
+.tabs a{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 1px 9px;font:600 11.5px/1 var(--display);text-transform:uppercase;letter-spacing:0;white-space:nowrap;color:var(--muted);text-decoration:none;border-top:3px solid transparent;margin-top:-1px}
 .tabs a svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tabs a[aria-current="page"]{color:var(--accent);border-top-color:var(--accent)}
 .tabs small{font:600 12px var(--body);letter-spacing:0}
@@ -77,6 +78,7 @@ body{padding-bottom:72px}
 <a href="#bookings" data-v="bookings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"/><path d="M14 8v9" stroke-dasharray="2 2.5"/></svg>Bookings</a>
 <a href="#to-book" data-v="to-book"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12.5l3 3 5-6"/></svg><span>To book <small id="todoCount"></small></span></a>
 <a href="#help" data-v="help"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/></svg>Help</a>
+<a href="#immigration" data-v="immigration" data-until="2026-12-20"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 16.5h6"/></svg>Immigration</a>
 </div></nav>
 <main class="wrap">
 <section class="view on" id="days">
@@ -722,6 +724,46 @@ body{padding-bottom:72px}
 <p class="hn">Have the policy number ready when you call. It is on the policy certificate.</p>
 <p class="foot">Emergency and embassy numbers checked on 16 Dec 2026 against Swiss and French government pages and the two embassy websites. Insurance numbers are from your policy documents.</p>
 </section>
+<section class="view" id="immigration" data-until="2026-12-20">
+<style>
+.fact{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:8px;padding:12px;display:grid;gap:6px;font-size:15px}
+.fact div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:8px}
+.fact span{font:600 12px/1.7 var(--display);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.fact strong{font-weight:600}
+.dc{display:grid;gap:8px}
+.dc a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:11px 12px;text-decoration:none;color:var(--ink)}
+.dc a strong{font-size:16px;line-height:1.3}
+.dc a span{grid-column:1;font-size:13.5px;color:var(--muted)}
+.dc a::after{content:"Open";grid-column:2;grid-row:1 / span 2;font:600 13px var(--body);color:var(--accent);border:1px solid var(--line);border-radius:999px;padding:4px 11px}
+.warn{border-left:4px solid var(--warn);background:var(--surface);border-radius:6px;padding:9px 12px;font-size:14.5px;margin:10px 0 0}
+</style>
+<h2>Immigration papers</h2>
+<p class="lede">What a border officer may ask for on arrival in Zurich, grouped by the usual questions. Each row opens the document in Google Drive.</p>
+<div class="fact">
+<div><span>Purpose</span><strong>Family holiday, tourism</strong></div>
+<div><span>Arrive</span><strong>Zurich, Sat 19 Dec 2026</strong></div>
+<div><span>Leave</span><strong>Paris CDG, Mon 4 Jan 2027</strong></div>
+<div><span>Stay</span><strong>16 nights: Switzerland 11, France 5</strong></div>
+<div><span>Party</span><strong>6 family members: 2 from Toronto, 4 from Hyderabad</strong></div>
+</div>
+<p class="warn">These links need internet and your Google sign-in. Before you fly, open each one you need in the Google Drive app and switch on "Make available offline", or carry printed copies. Airport Wi-Fi is not something to rely on at the desk.</p>
+<div class="lk" style="margin:10px 0 0"><a href="https://drive.google.com/drive/folders/1CsMHFwxwktl7mJfIO1n2kbUybnoJ7FMa" target="_blank" rel="noopener">Open the whole folder in Drive</a></div>
+<div class="grp">1. Return flights</div>
+<div class="dc"><a href="https://drive.google.com/file/d/1-Q71QIfvAmFAAkoSTxw6OQcu9MiaYQvc/view" target="_blank" rel="noopener"><strong>Air Canada ticket, Nagaraj and Nirupama</strong><span>Toronto to Zurich 18 Dec, Paris to Toronto 4 Jan</span></a><a href="https://drive.google.com/file/d/1LZk-gJ-XgaxOI7u4K1nKAsnYx48gQ9du/view" target="_blank" rel="noopener"><strong>Qatar Airways tickets, all four</strong><span>Hyderabad to Zurich 19 Dec, Paris to Hyderabad 4 Jan</span></a><a href="https://drive.google.com/file/d/1-iUCI1Dm4uIdsBVnbb-HsKjiMLdM6Rpn/view" target="_blank" rel="noopener"><strong>Kannan Aiyer, ticket</strong><span>Qatar Airways</span></a><a href="https://drive.google.com/file/d/1Y_qS610f19cmKlD-jy8JJUi10mZpTUNb/view" target="_blank" rel="noopener"><strong>Subha Aiyer, ticket</strong><span>Qatar Airways</span></a><a href="https://drive.google.com/file/d/1V1wrpyIgu2Dm1DbyuikCk6_W-yuUsuUx/view" target="_blank" rel="noopener"><strong>Deekshita Aiyer, ticket</strong><span>Qatar Airways</span></a><a href="https://drive.google.com/file/d/1DD0bpL3WuQUawvvLQ5dCGMd8DI3A6RNC/view" target="_blank" rel="noopener"><strong>Kavya Aiyer, ticket</strong><span>Qatar Airways</span></a></div>
+<div class="grp">2. Where you are staying</div>
+<div class="dc"><a href="https://drive.google.com/file/d/1ZHeYC2oRdWhzlvmIC7vJ8zMh4NnmAS83/view" target="_blank" rel="noopener"><strong>Sheraton Zurich, 19 to 20 Dec</strong><span>Room for Nagaraj, Nirupama and Kavya</span></a><a href="https://drive.google.com/file/d/1HUbi6Bnv28qxmI1VqIMuHaNyc9s2INxe/view" target="_blank" rel="noopener"><strong>Sheraton Zurich, 19 to 20 Dec</strong><span>Room for Kannan, Subha and Deekshita</span></a><a href="https://drive.google.com/file/d/14mXppBhAInl230oCi-dDqGXx7UrcQsb-/view" target="_blank" rel="noopener"><strong>Renaissance Lucerne, 20 to 23 Dec</strong><span>Pilatusstrasse 15, Lucerne</span></a><a href="https://drive.google.com/file/d/11iSPonrN0ifk-jLlCA9FEhFL45qZokYn/view" target="_blank" rel="noopener"><strong>Interlaken Airbnb, 23 to 30 Dec</strong><span>Postgasse 16, Interlaken</span></a><a href="https://drive.google.com/file/d/1gnIFBk2-BNLlhl5gqxKsNzPtrI4mQ1BM/view" target="_blank" rel="noopener"><strong>Paris Airbnb, 30 Dec to 4 Jan</strong><span>8 Rue Maitre Albert, Paris 5th</span></a></div>
+<p class="warn">The Lucerne PDF in this folder dates from October. You rebooked that stay directly with Marriott on 28 Nov, so check this file shows the current booking and swap in the new confirmation if it does not.</p>
+<div class="grp">3. Travel medical insurance</div>
+<div class="dc"><a href="https://drive.google.com/file/d/11UcrAF5yqcuEJb8CX-Z2ILZRS94xcVuj/view" target="_blank" rel="noopener"><strong>AXA Schengen, Nagaraj</strong><span>Cover 19 Dec to 4 Jan, EUR 30,000 medical</span></a><a href="https://drive.google.com/file/d/1JNp7y00hgmiQV88DLH0FXPLGXM829Eex/view" target="_blank" rel="noopener"><strong>AXA Schengen, Nirupama</strong><span>Cover 19 Dec to 4 Jan</span></a><a href="https://drive.google.com/file/d/1L_Y1IfeHGWxMKVmnto1CobCQUBCojpFK/view" target="_blank" rel="noopener"><strong>TATA AIG, Kannan, Subha, Deekshita, Kavya</strong><span>Schengen Platinum plan, 19 Dec to 4 Jan</span></a></div>
+<div class="grp">4. Travel inside Europe</div>
+<div class="dc"><a href="https://drive.google.com/file/d/1kO0zuHlfvvjUjKCIICJasvv_CT0kpI1O/view" target="_blank" rel="noopener"><strong>Swiss Half Fare Cards, all six</strong><span>Valid from 19 Dec</span></a><a href="https://drive.google.com/file/d/1q1rOWA-9Z8mrVwGg0SnPVzegUBYLWhvd/view" target="_blank" rel="noopener"><strong>Train: Zurich to Lucerne</strong><span>Sun 20 Dec</span></a><a href="https://drive.google.com/file/d/1LzmkUQzXQmNKqNIqNhPuYrvLx3i7K-jr/view" target="_blank" rel="noopener"><strong>Train: Lucerne to Interlaken</strong><span>Wed 23 Dec</span></a><a href="https://drive.google.com/file/d/1FxYCIB0WuASWyHHXNh2X4tKV2kxgyxBX/view" target="_blank" rel="noopener"><strong>Train: Interlaken to Basel</strong><span>Wed 30 Dec, 08:29</span></a><a href="https://drive.google.com/file/d/1IpU497hXj5CH7nxV1DOjMlb8vEBH7jud/view" target="_blank" rel="noopener"><strong>Train: Basel to Paris, TGV Lyria</strong><span>Wed 30 Dec, 12:33. Shows you leave Switzerland for France.</span></a></div>
+<div class="grp">5. Plans that show it is a holiday</div>
+<div class="dc"><a href="https://drive.google.com/file/d/12EBdjEZAz5Fod5CRZ5PPcn5QYjmhxk2J/view" target="_blank" rel="noopener"><strong>Ski lesson invoice, 25 Dec</strong><span>Altitude Ski School, Kleine Scheidegg</span></a><a href="https://drive.google.com/file/d/1xdcGsxFO_9cEAvtZoee0E0c_Jal41KZh/view" target="_blank" rel="noopener"><strong>Ski equipment rental, 25 Dec</strong><span>Wyss Sport, Kleine Scheidegg</span></a><a href="https://drive.google.com/file/d/17j5lTHx6F_71vWDIhR8WPFe-dG4CfEr0/view" target="_blank" rel="noopener"><strong>Louvre tickets, 31 Dec, 13:30</strong><span>Six named tickets</span></a><a href="https://drive.google.com/file/d/1_IT8qdZAMkcCyMHxYZTNejBt60JEAJYs/view" target="_blank" rel="noopener"><strong>Patang dinner, 31 Dec, 18:30</strong><span>Table for six</span></a><a href="https://drive.google.com/file/d/1rEEaokQoJ2ALmURkmNtO4ss2gMELv7g6/view" target="_blank" rel="noopener"><strong>Seine cruise, 1 Jan, 18:45</strong><span>Vedettes du Pont Neuf</span></a><a href="https://drive.google.com/file/d/1vYJ2E7CYixMwgBSfEMMamKvtHIdXJxLS/view" target="_blank" rel="noopener"><strong>Football match, 3 Jan, 17:15</strong><span>Paris FC v Le Havre, six tickets</span></a></div>
+<div class="grp">Check-in passes, Hyderabad four</div>
+<div class="dc"><a href="https://drive.google.com/file/d/1xt-kV1Ten7CsUDKCYP5lDq2YtHxKTadw/view" target="_blank" rel="noopener"><strong>Kannan Aiyer</strong><span>Confirmation pass, Hyderabad to Zurich</span></a><a href="https://drive.google.com/file/d/1FeT6plMzAn9abmTqn1yEFrFYR3FSKCg-/view" target="_blank" rel="noopener"><strong>Subha Aiyer</strong><span>Confirmation pass</span></a><a href="https://drive.google.com/file/d/1dq_IRle0vVgdxgok9IvbxeEMfMB3hWQB/view" target="_blank" rel="noopener"><strong>Deekshita Aiyer</strong><span>Confirmation pass</span></a><a href="https://drive.google.com/file/d/1nX-4BAt6Y3nTuh5nr33bYoqhJKNp1t9r/view" target="_blank" rel="noopener"><strong>Kavya Aiyer</strong><span>Confirmation pass</span></a></div>
+<p class="hn">Also keep to hand: passport with the Schengen visa, and for the Toronto two the Canadian work permit for the return. Answer only what is asked, and say the family is travelling together.</p>
+<p class="foot">This tab is here for arrival and disappears after 20 Dec.</p>
+</section>
 </main>
 <script>
 (function(){
@@ -773,13 +815,16 @@ setTimeout(function(){if(idx>2&&rail[idx].scrollIntoView)rail[idx].scrollIntoVie
 // tabs
 var views=[].slice.call(document.querySelectorAll('.view')),tabs=[].slice.call(document.querySelectorAll('.tabs a'));
 function showView(){
-  var h=(location.hash||'#days').slice(1);if(!document.getElementById(h)||!/^(days|bookings|to-book|help)$/.test(h))h='days';
+  var h=(location.hash||'#days').slice(1);if(!document.getElementById(h)||!/^(days|bookings|to-book|help|immigration)$/.test(h))h='days';
   views.forEach(function(v){v.classList.toggle('on',v.id===h)});
   tabs.forEach(function(a){if(a.getAttribute('data-v')===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
 }
 tabs.forEach(function(a){a.addEventListener('click',function(ev){ev.preventDefault();var h='#'+a.getAttribute('data-v');
   try{history.replaceState(null,'',h)}catch(x){location.hash=h}showView();window.scrollTo(0,0)})});
 window.addEventListener('hashchange',showView);showView();
+// sections that retire after a date
+[].forEach.call(document.querySelectorAll('[data-until]'),function(el){var u=el.getAttribute('data-until').split('-'),end=new Date(+u[0],+u[1]-1,+u[2]+1);
+  if(new Date()>=end){if(el.classList.contains('on')){location.hash='#days'}el.hidden=true;el.style.display='none'}});
 // checklist
 var KEY='swiss-paris-trip-todo-v1',state={};
 try{state=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(x){state={}}
