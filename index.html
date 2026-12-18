@@ -63,8 +63,9 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 <style>
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--surface);border-top:1px solid var(--line)}
 .tabs .wrap{display:flex;gap:4px}
-.tabs .wrap{padding:0 6px}
-.tabs a{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 1px 9px;font:600 11.5px/1 var(--display);text-transform:uppercase;letter-spacing:0;white-space:nowrap;color:var(--muted);text-decoration:none;border-top:3px solid transparent;margin-top:-1px}
+.tabs .wrap{padding:0 4px;overflow-x:auto;scrollbar-width:none}
+.tabs .wrap::-webkit-scrollbar{display:none}
+.tabs a{flex:1 0 auto;min-width:56px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 1px 9px;font:600 11.5px/1 var(--display);text-transform:uppercase;letter-spacing:0;white-space:nowrap;color:var(--muted);text-decoration:none;border-top:3px solid transparent;margin-top:-1px}
 .tabs a svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tabs a[aria-current="page"]{color:var(--accent);border-top-color:var(--accent)}
 .tabs small{font:600 12px var(--body);letter-spacing:0}
@@ -75,6 +76,7 @@ body{padding-bottom:72px}
 </style>
 <nav class="tabs" aria-label="Sections"><div class="wrap">
 <a href="#days" data-v="days" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Days</a>
+<a href="#trains" data-v="trains"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 14h.01M15 14h.01M8 21l2-4M16 21l-2-4"/></svg>Trains</a>
 <a href="#bookings" data-v="bookings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"/><path d="M14 8v9" stroke-dasharray="2 2.5"/></svg>Bookings</a>
 <a href="#to-book" data-v="to-book"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12.5l3 3 5-6"/></svg><span>To book <small id="todoCount"></small></span></a>
 <a href="#help" data-v="help"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/></svg>Help</a>
@@ -724,6 +726,47 @@ body{padding-bottom:72px}
 <p class="hn">Have the policy number ready when you call. It is on the policy certificate.</p>
 <p class="foot">Emergency and embassy numbers checked on 16 Dec 2026 against Swiss and French government pages and the two embassy websites. Insurance numbers are from your policy documents.</p>
 </section>
+<section class="view" id="trains">
+<style>
+.tk{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:8px;padding:12px;margin-bottom:10px}
+.tk h3{font:700 22px/1.1 var(--display);text-transform:uppercase}
+.tk .tw{font-weight:600;margin-top:3px}
+.tk .tn{color:var(--muted);font-size:14.5px;margin-top:2px}
+.tk .go{display:none;width:100%;margin-top:10px;font:700 18px/1 var(--display);text-transform:uppercase;letter-spacing:.04em;color:#fff;background:var(--c);border:0;border-radius:8px;padding:14px;cursor:pointer}
+.tk-open .tk .go{display:block}
+.tk .pd{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
+.tk .pd span{font-size:13px;color:var(--muted)}
+.tk .pd a{font-size:13px;font-weight:600;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+#tkLock{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:8px;padding:12px;margin-bottom:12px}
+#tkLock label{display:block;font-weight:600;margin-bottom:6px}
+#tkForm{display:block}
+#tkCode{flex:1;min-width:0;font:600 18px var(--body);padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+#tkForm button{font:600 16px var(--body);background:var(--accent);color:#fff;border:0;border-radius:6px;padding:10px 16px;cursor:pointer}
+#tkMsg{font-size:14px;color:var(--warn);margin-top:6px;min-height:1em}
+.tv{position:fixed;inset:0;z-index:30;background:#fff;color:#111;display:flex;flex-direction:column}
+.tv[hidden]{display:none}
+.tv-h{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px 8px;padding-top:calc(12px + env(safe-area-inset-top))}
+.tv-h strong{font:700 20px/1.1 var(--display);text-transform:uppercase}
+.tv-h button{font:600 15px var(--body);background:#111;color:#fff;border:0;border-radius:6px;padding:9px 16px;cursor:pointer}
+.tv-c{display:flex;gap:6px;overflow-x:auto;padding:0 14px 8px;flex:0 0 auto;scrollbar-width:none}
+.tv-c::-webkit-scrollbar{display:none}
+.tv-c button{flex:0 0 auto;font:600 14px var(--body);background:#f0f1f4;color:#111;border:1px solid #d5d8de;border-radius:999px;padding:7px 12px;cursor:pointer}
+.tv-l{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:0 0 30px}
+.tv-l figure{margin:0 0 18px;scroll-margin-top:4px}
+.tv-l figcaption{font:700 18px/1 var(--display);text-transform:uppercase;background:#111;color:#fff;padding:8px 14px}
+.tv-l img{display:block;width:100%;height:auto}
+.tv-w{min-height:120px;color:#555;font-size:14px}
+</style>
+<h2>Train tickets</h2>
+<div id="tkLock"><form id="tkForm"><label for="tkCode">Enter the family code to unlock the tickets on this phone</label><div style="display:flex;gap:8px"><input id="tkCode" type="text" inputmode="text" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="xxxx-xxxx-xxxx"><button type="submit">Unlock</button></div></form><div id="tkMsg"></div><p class="hn">You only do this once. After that the tickets open without internet.</p></div>
+<p class="lede">Tap a ticket to show it full screen, with the QR code. Turn the screen brightness up for the conductor, and pinch to zoom.</p>
+<div class="tk b-luz"><h3>Swiss Half Fare Card</h3><div class="tw">All six. Valid 19 Dec to 18 Jan.</div><div class="tn">Show it with every Swiss ticket, together with your passport.</div><button type="button" class="go" data-set="hf" data-title="Swiss Half Fare Card">Show cards</button><div class="pd"><span>Original PDF:</span><a href="https://drive.google.com/file/d/1hdsUqyMr4Sa48AuEJiHWNTK8Nh-Nq5Di/view" target="_blank" rel="noopener">Nagaraj</a><a href="https://drive.google.com/file/d/1aYqcZyELAmAHim6koFPu7XELKcaa8Cuw/view" target="_blank" rel="noopener">Nirupama</a><a href="https://drive.google.com/file/d/1kO0zuHlfvvjUjKCIICJasvv_CT0kpI1O/view" target="_blank" rel="noopener">Kannan</a><a href="https://drive.google.com/file/d/1CPt0CTFyfwpPbdBdm2zHpAX-4th34QDQ/view" target="_blank" rel="noopener">Subha</a><a href="https://drive.google.com/file/d/1D6N8lQWL79kxpZ1MXNdeGmHipjqstrVQ/view" target="_blank" rel="noopener">Deekshita</a><a href="https://drive.google.com/file/d/1Bi-P9-et3dmOfDSXvKZAlsJG3VHXq5hS/view" target="_blank" rel="noopener">Kavya</a></div></div>
+<div class="tk b-zrh"><h3>Zurich HB to Lucerne</h3><div class="tw">Sun 20 Dec. Any train that day, 2nd class.</div><div class="tn">One ticket page per person.</div><button type="button" class="go" data-set="t1" data-title="Zurich HB to Lucerne">Show tickets</button><div class="pd"><span>Original PDF:</span><a href="https://drive.google.com/file/d/1q1rOWA-9Z8mrVwGg0SnPVzegUBYLWhvd/view" target="_blank" rel="noopener">All six</a></div></div>
+<div class="tk b-luz"><h3>Lucerne to Interlaken Ost</h3><div class="tw">Wed 23 Dec, via Brunig. Any train that day, 2nd class.</div><div class="tn">One ticket page per person.</div><button type="button" class="go" data-set="t2" data-title="Lucerne to Interlaken Ost">Show tickets</button><div class="pd"><span>Original PDF:</span><a href="https://drive.google.com/file/d/1LzmkUQzXQmNKqNIqNhPuYrvLx3i7K-jr/view" target="_blank" rel="noopener">All six</a></div></div>
+<div class="tk b-int"><h3>Interlaken Ost to Basel SBB</h3><div class="tw">Wed 30 Dec, 08:29 to 10:29. Train IC 612 only.</div><div class="tn">Supersaver: valid on this train only.</div><button type="button" class="go" data-set="t3" data-title="Interlaken Ost to Basel SBB">Show tickets</button><div class="pd"><span>Original PDF:</span><a href="https://drive.google.com/file/d/1FxYCIB0WuASWyHHXNh2X4tKV2kxgyxBX/view" target="_blank" rel="noopener">All six</a></div></div>
+<div class="tk b-par"><h3>Basel SBB to Paris Gare de Lyon</h3><div class="tw">Wed 30 Dec, 12:33 to 15:38. TGV Lyria 9218.</div><div class="tn">Coach 18, upper deck. Kavya 848, Nagaraj 851, Deekshita 852, Subha 853, Kannan 854, Nirupama 855.</div><button type="button" class="go" data-set="t4" data-title="Basel SBB to Paris Gare de Lyon">Show tickets</button><div class="pd"><span>Original PDF:</span><a href="https://drive.google.com/file/d/1IpU497hXj5CH7nxV1DOjMlb8vEBH7jud/view" target="_blank" rel="noopener">All six</a></div></div>
+<p class="hn">Swiss tickets are personal: the conductor may ask for your passport and Half Fare Card with them. As a backup, keep the PDFs saved on your phone or printed.</p>
+</section>
 <section class="view" id="immigration" data-until="2026-12-20">
 <style>
 .fact{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:8px;padding:12px;display:grid;gap:6px;font-size:15px}
@@ -756,7 +799,7 @@ body{padding-bottom:72px}
 <div class="grp">3. Travel medical insurance</div>
 <div class="dc"><a href="https://drive.google.com/file/d/11UcrAF5yqcuEJb8CX-Z2ILZRS94xcVuj/view" target="_blank" rel="noopener"><strong>AXA Schengen, Nagaraj</strong><span>Cover 19 Dec to 4 Jan, EUR 30,000 medical</span></a><a href="https://drive.google.com/file/d/1JNp7y00hgmiQV88DLH0FXPLGXM829Eex/view" target="_blank" rel="noopener"><strong>AXA Schengen, Nirupama</strong><span>Cover 19 Dec to 4 Jan</span></a><a href="https://drive.google.com/file/d/1L_Y1IfeHGWxMKVmnto1CobCQUBCojpFK/view" target="_blank" rel="noopener"><strong>TATA AIG, Kannan, Subha, Deekshita, Kavya</strong><span>Schengen Platinum plan, 19 Dec to 4 Jan</span></a></div>
 <div class="grp">4. Travel inside Europe</div>
-<div class="dc"><a href="https://drive.google.com/file/d/1kO0zuHlfvvjUjKCIICJasvv_CT0kpI1O/view" target="_blank" rel="noopener"><strong>Swiss Half Fare Cards, all six</strong><span>Valid from 19 Dec</span></a><a href="https://drive.google.com/file/d/1q1rOWA-9Z8mrVwGg0SnPVzegUBYLWhvd/view" target="_blank" rel="noopener"><strong>Train: Zurich to Lucerne</strong><span>Sun 20 Dec</span></a><a href="https://drive.google.com/file/d/1LzmkUQzXQmNKqNIqNhPuYrvLx3i7K-jr/view" target="_blank" rel="noopener"><strong>Train: Lucerne to Interlaken</strong><span>Wed 23 Dec</span></a><a href="https://drive.google.com/file/d/1FxYCIB0WuASWyHHXNh2X4tKV2kxgyxBX/view" target="_blank" rel="noopener"><strong>Train: Interlaken to Basel</strong><span>Wed 30 Dec, 08:29</span></a><a href="https://drive.google.com/file/d/1IpU497hXj5CH7nxV1DOjMlb8vEBH7jud/view" target="_blank" rel="noopener"><strong>Train: Basel to Paris, TGV Lyria</strong><span>Wed 30 Dec, 12:33. Shows you leave Switzerland for France.</span></a></div>
+<div class="dc"><a href="https://drive.google.com/file/d/1kO0zuHlfvvjUjKCIICJasvv_CT0kpI1O/view" target="_blank" rel="noopener"><strong>Swiss Half Fare Card, Kannan</strong><span>Valid from 19 Dec. The other five cards are on the Trains tab.</span></a><a href="https://drive.google.com/file/d/1q1rOWA-9Z8mrVwGg0SnPVzegUBYLWhvd/view" target="_blank" rel="noopener"><strong>Train: Zurich to Lucerne</strong><span>Sun 20 Dec</span></a><a href="https://drive.google.com/file/d/1LzmkUQzXQmNKqNIqNhPuYrvLx3i7K-jr/view" target="_blank" rel="noopener"><strong>Train: Lucerne to Interlaken</strong><span>Wed 23 Dec</span></a><a href="https://drive.google.com/file/d/1FxYCIB0WuASWyHHXNh2X4tKV2kxgyxBX/view" target="_blank" rel="noopener"><strong>Train: Interlaken to Basel</strong><span>Wed 30 Dec, 08:29</span></a><a href="https://drive.google.com/file/d/1IpU497hXj5CH7nxV1DOjMlb8vEBH7jud/view" target="_blank" rel="noopener"><strong>Train: Basel to Paris, TGV Lyria</strong><span>Wed 30 Dec, 12:33. Shows you leave Switzerland for France.</span></a></div>
 <div class="grp">5. Plans that show it is a holiday</div>
 <div class="dc"><a href="https://drive.google.com/file/d/12EBdjEZAz5Fod5CRZ5PPcn5QYjmhxk2J/view" target="_blank" rel="noopener"><strong>Ski lesson invoice, 25 Dec</strong><span>Altitude Ski School, Kleine Scheidegg</span></a><a href="https://drive.google.com/file/d/1xdcGsxFO_9cEAvtZoee0E0c_Jal41KZh/view" target="_blank" rel="noopener"><strong>Ski equipment rental, 25 Dec</strong><span>Wyss Sport, Kleine Scheidegg</span></a><a href="https://drive.google.com/file/d/17j5lTHx6F_71vWDIhR8WPFe-dG4CfEr0/view" target="_blank" rel="noopener"><strong>Louvre tickets, 31 Dec, 13:30</strong><span>Six named tickets</span></a><a href="https://drive.google.com/file/d/1_IT8qdZAMkcCyMHxYZTNejBt60JEAJYs/view" target="_blank" rel="noopener"><strong>Patang dinner, 31 Dec, 18:30</strong><span>Table for six</span></a><a href="https://drive.google.com/file/d/1rEEaokQoJ2ALmURkmNtO4ss2gMELv7g6/view" target="_blank" rel="noopener"><strong>Seine cruise, 1 Jan, 18:45</strong><span>Vedettes du Pont Neuf</span></a><a href="https://drive.google.com/file/d/1vYJ2E7CYixMwgBSfEMMamKvtHIdXJxLS/view" target="_blank" rel="noopener"><strong>Football match, 3 Jan, 17:15</strong><span>Paris FC v Le Havre, six tickets</span></a></div>
 <div class="grp">Check-in passes, Hyderabad four</div>
@@ -815,7 +858,7 @@ setTimeout(function(){if(idx>2&&rail[idx].scrollIntoView)rail[idx].scrollIntoVie
 // tabs
 var views=[].slice.call(document.querySelectorAll('.view')),tabs=[].slice.call(document.querySelectorAll('.tabs a'));
 function showView(){
-  var h=(location.hash||'#days').slice(1);if(!document.getElementById(h)||!/^(days|bookings|to-book|help|immigration)$/.test(h))h='days';
+  var h=(location.hash||'#days').slice(1);if(!document.getElementById(h)||!/^(days|trains|bookings|to-book|help|immigration)$/.test(h))h='days';
   views.forEach(function(v){v.classList.toggle('on',v.id===h)});
   tabs.forEach(function(a){if(a.getAttribute('data-v')===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
 }
@@ -944,6 +987,61 @@ fetch(url).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
   var data=Array.isArray(j)?j:[j];render(data,stamp(Date.now()));
   try{localStorage.setItem(WK,JSON.stringify({t:Date.now(),data:data}))}catch(x){}
 }).catch(function(){if(!(saved&&saved.data))boxes.forEach(function(b){b.querySelector('.wf').innerHTML='<div class="wn2">No connection, so no live forecast yet.</div>'})});
+})();
+</script>
+<script>
+// Train tickets: images are stored encrypted (AES-GCM). The family passcode unlocks them once per phone.
+(function(){
+var box=document.getElementById('trains');if(!box||!window.crypto||!crypto.subtle)return;
+var KK='europe-trip-ticket-key-v1',man=null,key=null,urls={};
+var lock=document.getElementById('tkLock'),msg=document.getElementById('tkMsg'),inp=document.getElementById('tkCode');
+function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+function toB64(u){var s='';for(var i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s)}
+function dec(buf){var u=new Uint8Array(buf);return crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},key,u.slice(12))}
+function manifest(){return man?Promise.resolve(man):fetch('tk/manifest.json').then(function(r){return r.json()}).then(function(j){man=j;return j})}
+function importKey(raw){return crypto.subtle.importKey('raw',raw,{name:'AES-GCM'},false,['decrypt'])}
+function check(){return dec(b64(man.check).buffer).then(function(){return true},function(){return false})}
+function setOpen(ok){document.documentElement.classList.toggle('tk-open',ok);lock.hidden=ok}
+function tryStored(){var s=null;try{s=localStorage.getItem(KK)}catch(x){}
+  if(!s)return Promise.resolve(false);
+  return manifest().then(function(){return importKey(b64(s))}).then(function(k){key=k;return check()}).then(function(ok){if(!ok)key=null;return ok}).catch(function(){return false})}
+function unlock(code){
+  msg.textContent='Checking…';
+  var enc=new TextEncoder().encode(code.trim().toLowerCase());
+  return manifest().then(function(){return crypto.subtle.importKey('raw',enc,'PBKDF2',false,['deriveBits'])})
+   .then(function(base){return crypto.subtle.deriveBits({name:'PBKDF2',salt:b64(man.salt),iterations:man.iter,hash:'SHA-256'},base,256)})
+   .then(function(bits){var raw=new Uint8Array(bits);return importKey(raw).then(function(k){key=k;return check()}).then(function(ok){
+      if(ok){try{localStorage.setItem(KK,toB64(raw))}catch(x){}msg.textContent='';setOpen(true);warm()}else{key=null;msg.textContent='That code did not work. Check it and try again.'}})})
+   .catch(function(){msg.textContent='Could not load the tickets. Connect to the internet once, then try again.'});
+}
+document.getElementById('tkForm').addEventListener('submit',function(ev){ev.preventDefault();if(inp.value.trim())unlock(inp.value)});
+// fetch every ticket file once so the offline cache holds them
+function warm(){manifest().then(function(){Object.keys(man.sets).forEach(function(s){man.sets[s].forEach(function(p){fetch('tk/'+p[0]).catch(function(){})})})})}
+// viewer
+var v=document.createElement('div');v.className='tv';v.hidden=true;v.setAttribute('role','dialog');v.setAttribute('aria-modal','true');
+v.innerHTML='<div class="tv-h"><strong></strong><button type="button">Close</button></div><div class="tv-c" role="group" aria-label="Jump to a person"></div><div class="tv-l"></div>';
+document.body.appendChild(v);
+var vT=v.querySelector('strong'),vC=v.querySelector('.tv-c'),vL=v.querySelector('.tv-l'),opener=null;
+function close(){v.hidden=true;document.body.style.overflow='';if(opener)opener.focus()}
+v.querySelector('.tv-h button').addEventListener('click',close);
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&!v.hidden)close()});
+function img(file){
+  if(urls[file])return Promise.resolve(urls[file]);
+  return fetch('tk/'+file).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).then(dec).then(function(buf){urls[file]=URL.createObjectURL(new Blob([buf],{type:'image/jpeg'}));return urls[file]});
+}
+function show(set,title,btn){
+  opener=btn;vT.textContent=title;vC.innerHTML='';vL.innerHTML='';
+  man.sets[set].forEach(function(p,i){
+    var fig=document.createElement('figure');fig.id='tv-'+set+'-'+i;fig.innerHTML='<figcaption></figcaption><div class="tv-w">Loading…</div>';
+    fig.querySelector('figcaption').textContent=p[1];vL.appendChild(fig);
+    var c=document.createElement('button');c.type='button';c.textContent=p[1];c.addEventListener('click',function(){fig.scrollIntoView({block:'start'})});vC.appendChild(c);
+    img(p[0]).then(function(u){var im=new Image();im.alt='Ticket for '+p[1];im.src=u;var w=fig.querySelector('.tv-w');w.textContent='';w.appendChild(im)},
+      function(){fig.querySelector('.tv-w').textContent='This ticket is not saved on the phone yet. Open the app once with internet.'});
+  });
+  v.hidden=false;document.body.style.overflow='hidden';vL.scrollTop=0;
+}
+box.addEventListener('click',function(ev){var b=ev.target.closest('[data-set]');if(!b||!key)return;manifest().then(function(){show(b.getAttribute('data-set'),b.getAttribute('data-title'),b)})});
+tryStored().then(function(ok){setOpen(ok);if(ok)warm()});
 })();
 </script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
